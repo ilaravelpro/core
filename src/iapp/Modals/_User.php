@@ -299,7 +299,7 @@ class _User extends Authenticatable
                     'email' => "nullable|i_email",
                     'website' => "nullable|website",
                     'status' => 'nullable|in:' . join(',', iconfig('status.users', iconfig('status.global'))),
-                    'role' => 'nullable|in:' . ((in_array(auth()->user()->role, ipreference('admins', ['admin'])) ? "admin," : "") . implode(',', Role::all()->pluck('name')->toArray())),
+                    'role' => 'nullable|in:' . ((auth()->check() && auth()->user()->isAdmin ? "admin," : "") . implode(',', Role::all()->pluck('name')->reject(function ($name) { return $name === 'admin'; })->toArray())),
                     'mobile' => 'nullable|mobile',
                     'gender' => 'nullable|in:male,female',
                     'groups' => 'nullable',

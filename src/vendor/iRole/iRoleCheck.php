@@ -68,7 +68,7 @@ class iRoleCheck
                 if (!$this->inGroup(substr($value, 1))) {
                     return false;
                 }
-            } elseif (isset($scopes[$value]) && !$scopes[$value]) {
+            } elseif (!isset($scopes[$value]) || !$scopes[$value]) {
                 return false;
             }
         }
