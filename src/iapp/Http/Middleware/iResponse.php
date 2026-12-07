@@ -17,7 +17,8 @@ class iResponse
     public function handle($request, Closure $next)
     {
         $response = $next($request);
-        if ($response instanceof \Symfony\Component\HttpFoundation\BinaryFileResponse)
+        if ($response instanceof \Symfony\Component\HttpFoundation\BinaryFileResponse
+            || $response instanceof \Symfony\Component\HttpFoundation\StreamedResponse)
             return $response;
         if ($request->ajax() && $response instanceof \Illuminate\Http\RedirectResponse) {
             $result = [

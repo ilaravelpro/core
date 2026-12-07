@@ -70,7 +70,7 @@ class AppServiceProvider extends ServiceProvider
                 };
                 return $this;
             });
-        if (method_exists(Schema::class, 'macro'))
+        if (method_exists(Builder::class, 'macro'))
             Schema::macro('smartCreate', function (string $tableName, \Closure $definition, $blueprintClass = null) {
                 $blueprintClass = $blueprintClass?:\Illuminate\Database\Schema\Blueprint::class;
                 if (Schema::hasTable($tableName)) {
